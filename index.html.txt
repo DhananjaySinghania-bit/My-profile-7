@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Dhananjay</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', 'Segoe UI Symbol', 'Noto Sans', sans-serif;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(270deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb, #ff9a9e);
+    background-size: 1000% 1000%;
+    animation: gradientBG 20s ease infinite;
+}
+@keyframes gradientBG {
+    0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;}
+}
+
+/* Floating 💞 particles */
+.name-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+.name-particle {
+    position: absolute;
+    font-weight: bold;
+    user-select: none;
+    animation-name: moveName;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    text-shadow: 0 0 2px currentColor, 0 0 5px currentColor;
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+.name-particle:hover {
+    transform: scale(1.7);
+    text-shadow: 0 0 12px currentColor, 0 0 25px currentColor, 0 0 40px currentColor;
+}
+@keyframes moveName {
+    0% { transform: translateY(100vh) translateX(0) scale(var(--size)); opacity: var(--opacity);}
+    100% { transform: translateY(-50vh) translateX(var(--drift)) scale(var(--size)); opacity: var(--opacity);}
+}
+
+/* Fade-in */
+.fade-in { opacity:0; animation: fadeIn 1s forwards; }
+@keyframes fadeIn { to { opacity:1; } }
+
+/* Photo pulse + halo */
+.photo-hover {
+    border-radius: 50%;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    box-shadow: 0 0 25px rgba(255,255,255,0.25);
+    animation: pulse 2.5s infinite;
+}
+.photo-hover:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 55px 15px rgba(255,255,255,0.9);
+    animation: none;
+}
+@keyframes pulse { 0%,100% { box-shadow:0 0 25px rgba(255,255,255,0.25);} 50%{box-shadow:0 0 50px rgba(255,255,255,0.45);} }
+
+/* Heading shimmer */
+.heading-shift h1 {
+    background: linear-gradient(90deg,#ff9a9e,#fad0c4,#a18cd1,#fbc2eb,#ff9a9e);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 6s ease infinite;
+}
+@keyframes shimmer { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+
+/* Buttons rainbow + hover sparkles */
+.btn-hover {
+    position: relative;
+    overflow: hidden;
+    font-weight: 600;
+    border-radius: 9999px;
+    padding-left:1.5rem;
+    padding-right:1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: linear-gradient(270deg,#ff6ec4,#7873f5,#4ade80,#facc15,#f472b6,#ff6ec4);
+    background-size:600% 600%;
+    animation: gradientShift 6s ease infinite;
+    text-shadow: 0 0 3px rgba(255,255,255,0.9);
+    min-width: 100%;
+}
+.btn-hover:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.35),0 0 15px rgba(255,255,255,0.5);
+}
+.btn-hover i { transition: transform 0.3s ease; }
+.btn-hover:hover i { transform: translateY(-3px); }
+@keyframes gradientShift { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+
+/* Sparkle effect */
+.btn-hover::after {
+    content:'';
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 70%);
+    opacity:0;
+    transition: opacity 0.3s ease;
+    pointer-events:none;
+}
+.btn-hover:hover::after { opacity:1; animation: sparkle 0.5s ease infinite; }
+@keyframes sparkle { 0%,100%{transform:scale(0.8);}50%{transform:scale(1.2);} }
+
+/* Button container */
+.button-container { display:flex; flex-direction:column; gap:1rem; width:100%; }
+
+/* Bottom text */
+.bottom-text { animation: fadeIn 1.2s forwards; opacity:0; margin-top:1.5rem; }
+
+/* Content above particles */
+.content-container { position: relative; z-index:10; }
+
+/* Heading shift */
+.heading-shift { text-align:center; margin-left:15px; }
+</style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 relative">
+
+<div class="name-particles" id="nameParticles"></div>
+
+<div class="w-full max-w-md mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden p-6 relative z-10 content-container">
+
+    <div class="heading-shift mb-6 fade-in">
+        <h1 class="text-5xl font-extrabold text-black">Dr.<span class="text-blue-600">🩺</span>Ai.</h1>
+    </div>
+
+    <div class="text-center mb-6 fade-in" style="animation-delay:0.3s;">
+        <img src="https://i.ibb.co/1J77QncB/cropped-circle-image-2.png" alt="Dhananjay" class="w-44 h-44 mx-auto shadow-xl photo-hover">
+    </div>
+
+    <div class="button-container fade-in" style="animation-delay:0.6s;">
+        <a href="https://wa.me/919219671761" target="_blank" class="flex items-center justify-center text-white btn-hover shadow-md py-3">
+            <i class="fab fa-whatsapp text-2xl mr-2"></i>
+            <span>𝐖𝐡𝐚𝐭𝐬𝐀𝐩𝐩</span>
+        </a>
+
+        <a href="https://t.me/cytoaispecialist" target="_blank" class="flex items-center justify-center text-white btn-hover shadow-md py-3">
+            <i class="fab fa-telegram-plane text-2xl -ml-1 mr-2"></i>
+            <span>𝐓𝐞𝐥𝐞𝐠𝐫𝐚𝐦</span>
+        </a>
+
+        <a href="https://instagram.com/mbbs66_ms" target="_blank" class="flex items-center justify-center text-white btn-hover shadow-md py-3">
+            <i class="fab fa-instagram text-2xl mr-2"></i>
+            <span>𝐈𝐧𝐬𝐭𝐚𝐠𝐫𝐚𝐦</span>
+        </a>
+
+        <a href="mailto:iimmenseaiexperts@gmail.com" class="flex items-center justify-center text-white btn-hover shadow-md py-3">
+            <i class="fa-brands fa-google text-2xl mr-2"></i>
+            <span>𝐢𝐢𝐦𝐦𝐞𝐧𝐬𝐞𝐚𝐢𝐞𝐱𝐩𝐞𝐫𝐭𝐬@𝐠𝐦𝐚𝐢𝐥.𝐜𝐨𝐦</span>
+        </a>
+    </div>
+
+    <div class="text-center bottom-text fade-in" style="animation-delay:0.9s;">
+        <p class="text-2xl font-extrabold text-black">! Stay Connected !</p>
+    </div>
+
+</div>
+
+<script>
+const nameContainer = document.getElementById('nameParticles');
+const nameCount = 60;
+const colors = ['#ff69b4','#ff1493','#ff00ff','#ffb6c1','#ff77ff','#ff88ff'];
+
+for(let i=0;i<nameCount;i++){
+    const n = document.createElement('div');
+    n.className = 'name-particle';
+    const size = Math.random()*1 + 0.7;
+    const opacity = Math.random()*0.5 + 0.3;
+    const drift = (Math.random()-0.5)*200;
+    const duration = 10 + Math.random()*10;
+    n.style.setProperty('--size', size);
+    n.style.setProperty('--opacity', opacity);
+    n.style.setProperty('--drift', drift+'px');
+    n.style.fontSize = (Math.random()*18 + 14)+'px';
+    n.style.left = Math.random()*100+'vw';
+    n.style.top = Math.random()*100+'vh';
+    const color = colors[Math.floor(Math.random()*colors.length)];
+    n.style.color = color;
+    n.style.textShadow = `0 0 3px ${color}, 0 0 7px ${color}, 0 0 15px ${color}`;
+    n.textContent = "💞";
+    n.style.animationDuration = duration+'s';
+    nameContainer.appendChild(n);
+}
+</script>
+
+</body>
+</html>
